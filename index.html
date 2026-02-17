@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🌟 Star Habit Builder 🌟</title>
+
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #ff758c);
+            padding: 20px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 32px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 25px;
+            border-radius: 25px;
+            width: 480px;
+            margin: auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        select {
+            padding: 10px;
+            margin: 8px;
+            width: 90%;
+            border-radius: 15px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px;
+            margin: 10px;
+            width: 90%;
+            border-radius: 20px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(to right, #ff9800, #ff5722);
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(to right, #ff5722, #ff9800);
+        }
+
+        .points {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: green;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .stars {
+            font-size: 24px;
+            animation: sparkle 1.5s infinite alternate;
+        }
+
+        @keyframes sparkle {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+<h1>🌟 Star Habit Builder 🌟</h1>
+<div class="stars">✨ ⭐ 🌟 ⭐ ✨</div>
+
+<div class="card">
+
+    <div class="points">
+        ⭐ Points: <span id="points">0</span><br>
+        🏆 Level: <span id="level">Beginner</span>
+    </div>
+
+    <select id="planet">
+        <option>Sun</option>
+        <option>Moon</option>
+        <option>Mercury</option>
+        <option>Venus</option>
+        <option>Mars</option>
+        <option>Jupiter</option>
+        <option>Saturn</option>
+        <option>Rahu</option>
+        <option>Ketu</option>
+    </select>
+
+    <select id="house"></select>
+
+    <select id="rashi"></select>
+
+    <button onclick="generateTask()">🚀 Get My Growth Task</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+// Generate houses
+for(let i=1;i<=12;i++){
+    document.getElementById("house").innerHTML += `<option value="${i}">House ${i}</option>`;
+}
+
+// Rashis
+const rashis = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo",
+"Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+
+rashis.forEach(r => {
+    document.getElementById("rashi").innerHTML += `<option>${r}</option>`;
+});
+
+// Planet tasks
+const planetTasks = {
+    Sun: "Show leadership and confidence today.",
+    Moon: "Be kind and manage your emotions calmly.",
+    Mercury: "Speak truthfully and learn something new.",
+    Venus: "Show love, respect, and kindness.",
+    Mars: "Control anger and use your energy wisely.",
+    Jupiter: "Respect elders and grow your knowledge.",
+    Saturn: "Be disciplined and complete your duties.",
+    Rahu: "Stay focused and avoid bad habits.",
+    Ketu: "Spend quiet time thinking and improving yourself."
+};
+
+// House tasks
+const houseTasks = {
+    1: "Work on improving yourself.",
+    2: "Speak politely and respect family values.",
+    3: "Be brave and put strong effort.",
+    4: "Help your parents at home.",
+    5: "Focus seriously on your studies.",
+    6: "Stay organized and responsible.",
+    7: "Be fair and kind in friendships.",
+    8: "Practice strong self-control.",
+    9: "Respect teachers and moral values.",
+    10: "Take responsibility for your goals.",
+    11: "Support your friends positively.",
+    12: "Spend time reflecting and growing."
+};
+
+// Rashi styles (UPDATED VIRGO LINE)
+const rashiStyle = {
+    Aries: "Do it boldly and fearlessly!",
+    Taurus: "Do it patiently and steadily.",
+    Gemini: "Do it while communicating clearly.",
+    Cancer: "Do it with care and kindness.",
+    Leo: "Do it confidently and proudly.",
+    Virgo: "Do it with focus and do your very best!",
+    Libra: "Do it peacefully and fairly.",
+    Scorpio: "Do it with deep determination.",
+    Sagittarius: "Do it with positivity and excitement.",
+    Capricorn: "Do it responsibly and seriously.",
+    Aquarius: "Do it creatively and uniquely.",
+    Pisces: "Do it with compassion and imagination."
+};
+
+// Points
+let points = localStorage.getItem("points") || 0;
+points = parseInt(points);
+document.getElementById("points").innerText = points;
+updateLevel();
+
+function generateTask(){
+
+    let planet = document.getElementById("planet").value;
+    let house = document.getElementById("house").value;
+    let rashi = document.getElementById("rashi").value;
+
+    let task = `
+        🌟 <strong>${planet} in House ${house} in ${rashi}</strong><br><br>
+        ${planetTasks[planet]}<br>
+        ${houseTasks[house]}<br>
+        ${rashiStyle[rashi]}
+        <br><br>
+        <button onclick="completeTask()">✅ I Did This Today</button>
+    `;
+
+    document.getElementById("result").innerHTML = task;
+}
+
+function completeTask(){
+    points += 15;
+    localStorage.setItem("points", points);
+    document.getElementById("points").innerText = points;
+    updateLevel();
+    alert("🎉 Amazing Job! +15 Stars!");
+}
+
+function updateLevel(){
+    let level="Beginner";
+
+    if(points>=300) level="Cosmic Leader 🌟";
+    else if(points>=150) level="Rising Star ⭐";
+    else if(points>=75) level="Habit Hero 💪";
+
+    document.getElementById("level").innerText = level;
+}
+
+</script>
+
+</body>
+</html>
